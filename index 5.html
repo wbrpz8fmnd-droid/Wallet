@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6e9ed">
+<title>A minha carteira · XTB</title>
+<style>
+:root{--bg:#fbf8f7;--paper:#fffdfc;--ink:#46383f;--muted:#9a858d;--pink:#b9788d;--pink2:#8e596d;--blush:#f5e9ed;--line:#eee2e5;--sage:#829987;--red:#bd6d78;--shadow:0 7px 24px rgba(106,73,86,.055)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{padding:27px 18px 22px;background:linear-gradient(145deg,#f3e5e9,#f9f0f1 58%,#f4ebe7);border-bottom:1px solid #efdee4;border-radius:0 0 27px 27px}
+header .eyebrow{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--pink2);font-weight:700}
+h1{font:500 29px Georgia,serif;letter-spacing:-.7px;margin:9px 0 5px}header p{margin:0;color:#907b83;font-size:12px}
+main{max-width:900px;margin:auto;padding:14px 14px 45px}
+.status{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--muted);padding:7px 3px 13px}.dot{width:7px;height:7px;border-radius:50%;background:#c9a0aa}.dot.ok{background:var(--sage)}
+nav{display:flex;gap:7px;overflow-x:auto;padding:3px 0 13px;scrollbar-width:none;position:sticky;top:0;background:var(--bg);z-index:5}
+nav a{white-space:nowrap;text-decoration:none;border:1px solid var(--line);background:var(--paper);color:var(--pink2);border-radius:999px;padding:9px 13px;font-size:11px;font-weight:650}
+nav a:active{background:var(--blush)}
+.section{scroll-margin-top:60px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:15px;box-shadow:var(--shadow);margin-bottom:10px}
+.metric .label,.mini .label{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.09em;margin-bottom:7px}.metric .value{font:500 24px Georgia,serif;letter-spacing:-.5px;color:#59454d}.sub{font-size:10px;color:var(--muted);margin-top:5px}
+h2{font:500 21px Georgia,serif;color:#59454d;letter-spacing:-.2px;margin:24px 3px 10px}h3{font:500 16px Georgia,serif;margin:4px 0 10px}
+.note{font-size:11px;line-height:1.6;color:var(--muted);margin:9px 2px}
+button,.btn{border:1px solid var(--pink);border-radius:999px;padding:10px 14px;background:var(--pink);color:white;font-size:11px;font-weight:650;cursor:pointer}
+button.secondary,.btn.secondary{background:var(--blush);border-color:#ead5dc;color:var(--pink2)}button.ghost{background:#fffaf9;border-color:var(--line);color:var(--muted)}
+.actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+label{display:block;font-size:10px;color:var(--muted);margin:10px 0 5px}
+input,select{width:100%;padding:11px;border:1px solid var(--line);border-radius:11px;font:14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#fffdfc;color:var(--ink);outline:none}
+input:focus,select:focus{border-color:#c58b9d;box-shadow:0 0 0 3px #f5e9ed}
+input[type=range]{padding:0;accent-color:var(--pink)}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mini{background:#fffaf9;border:1px solid var(--line);border-radius:13px;padding:11px;min-width:0}.mini strong{display:block;font:19px Georgia,serif;color:#59454d;margin-top:5px;overflow-wrap:anywhere}
+.panel{display:none;margin-top:10px}.panel.open{display:block}
+.asset{display:grid;grid-template-columns:1fr auto;gap:7px;padding:12px 0;border-bottom:1px solid var(--line)}.asset:last-child{border:0}.asset strong{font-size:12px}.asset small{display:block;color:var(--muted);font-size:10px;margin-top:4px}.right{text-align:right}
+.positive{color:var(--sage)!important}.negative{color:var(--red)!important}
+.bar{height:5px;background:#f1e9eb;border-radius:10px;overflow:hidden;margin-top:8px}.bar span{display:block;height:100%;background:#c58b9d;border-radius:10px}
+canvas{width:100%;height:220px;display:block}.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:10px;min-width:540px}th,td{text-align:right;padding:9px 6px;border-bottom:1px solid var(--line);white-space:nowrap}th:first-child,td:first-child{text-align:left}th{color:var(--muted);font-weight:600}
+.oprow{display:grid;grid-template-columns:1fr auto;gap:8px;padding:10px 0;border-bottom:1px solid var(--line);font-size:11px}.oprow small{display:block;color:var(--muted);margin-top:3px}
+.tag{display:inline-block;background:var(--blush);color:var(--pink2);border-radius:999px;padding:4px 7px;font-size:9px}
+footer{font-size:10px;color:var(--muted);line-height:1.65;margin:22px 4px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(4,1fr)}.formgrid{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="eyebrow">the little portfolio journal</div><h1>A minha carteira</h1><p>XTB · acompanhamento a longo prazo · valores em euros</p></header>
+<main>
+<div class="status"><span id="dot" class="dot"></span><span id="status">A preparar a carteira…</span></div>
+<nav><a href="#resumo">Resumo</a><a href="#evolucao">Evolução</a><a href="#etfs">ETFs</a><a href="#projecoes">Projeções</a><a href="#risco">Risco</a><a href="#operacoes">Operações</a><a href="#dados">Dados</a></nav>
+
+<section id="resumo" class="section">
+<div class="grid">
+ <div class="card metric"><div class="label">Valor atual</div><div class="value" id="total">—</div><div class="sub" id="asof">—</div></div>
+ <div class="card metric"><div class="label">Capital investido</div><div class="value" id="capital">—</div><div class="sub">Compras registadas</div></div>
+ <div class="card metric"><div class="label">Lucro / prejuízo</div><div class="value" id="profit">—</div><div class="sub" id="profitpct">—</div></div>
+ <div class="card metric"><div class="label">Rentabilidade anualizada</div><div class="value" id="xirr">—</div><div class="sub">XIRR estimada</div></div>
+</div>
+<h2>Distribuição da carteira</h2><div class="card" id="assets">A carregar…</div>
+<div class="grid" id="quickStats"></div>
+</section>
+
+<section id="evolucao" class="section">
+<h2>Evolução dos investimentos</h2>
+<div class="card">
+ <p class="note">Compara o valor da carteira com o capital aplicado. Os registos começam quando a aplicação é aberta e as cotações são obtidas; não inventamos avaliações diárias passadas.</p>
+ <div class="actions"><button class="secondary" onclick="setHistoryRange('all')">Tudo</button><button class="secondary" onclick="setHistoryRange('year')">12 meses</button><button class="secondary" onclick="setHistoryRange('quarter')">3 meses</button></div>
+ <canvas id="historyChart" width="900" height="280"></canvas>
+ <div class="grid" id="historyStats"></div>
+</div>
+<h2>Resumo anual das compras</h2><div class="card tablewrap" id="yearTable"></div>
+</section>
+
+<section id="etfs" class="section">
+<h2>Análise dos ETFs</h2><div class="card tablewrap" id="etfTable"></div>
+<h2>Alocação atual vs. objetivo</h2><div class="card" id="allocation"></div>
+<p class="note">Objetivos configurados: 70% S&P 500, 10% NASDAQ 100, 10% Emerging Markets e 10% World ex-USA. Exposição geográfica, setorial e sobreposição entre fundos só devem ser calculadas com dados atualizados das carteiras dos ETFs; não são inferidas apenas pelos tickers.</p>
+</section>
+
+<section id="projecoes" class="section">
+<h2>O meu futuro financeiro</h2>
+<div class="card">
+ <p class="note">Podes simular reforços diferentes ao longo do tempo, incluindo uma redução depois de uma mudança de vida. Os cenários são hipóteses matemáticas, não previsões de mercado.</p>
+ <div class="formgrid">
+  <div><label>Reforço mensal inicial (€)</label><input id="simMonthly" type="number" min="0" step="25" value="250"></div>
+  <div><label>Reforço mensal posterior (€)</label><input id="simLater" type="number" min="0" step="25" value="100"></div>
+  <div><label>Alterar reforço após (anos; 0 = nunca)</label><input id="simSwitch" type="number" min="0" max="40" value="2"></div>
+  <div><label>Horizonte (anos)</label><input id="simYears" type="number" min="1" max="40" value="20"></div>
+  <div><label>Investimento adicional imediato (€)</label><input id="simExtra" type="number" min="0" step="100" value="0"></div>
+  <div><label>Inflação anual assumida (%)</label><input id="simInflation" type="number" min="0" max="15" step=".5" value="2"></div>
+ </div>
+ <div class="actions"><button onclick="calculateProjection()">Atualizar simulação</button></div>
+ <div class="grid" id="projectionCards"></div>
+ <canvas id="projectionChart" width="900" height="280"></canvas>
+ <div class="note" id="projectionNote"></div>
+</div>
+<h2>Objetivos de património</h2><div class="card" id="goals"></div>
+</section>
+
+<section id="risco" class="section">
+<h2>Risco e consistência</h2><div class="grid" id="riskCards"></div>
+<div class="card"><h3>Como interpretar</h3><p class="note" id="riskNote">A análise depende da quantidade e frequência dos registos. Os pontos guardados quando abres a aplicação não equivalem a uma série diária completa.</p></div>
+</section>
+
+<section id="operacoes" class="section">
+<h2>Diário de operações</h2>
+<div class="card">
+ <div class="formgrid"><div><label>Filtrar por ano</label><select id="opYear" onchange="renderOperations()"><option value="all">Todos os anos</option></select></div><div><label>Filtrar por ETF</label><select id="opTicker" onchange="renderOperations()"><option value="all">Todos os ETFs</option><option value="SXR8.DE">S&P 500</option><option value="SXRV.DE">NASDAQ 100</option><option value="IS3N.DE">Emerging Markets</option><option value="EXUS.DE">World ex-USA</option></select></div></div>
+ <div class="grid" id="opStats"></div><div id="operationsList"></div>
+ <div class="actions"><button onclick="toggle('buy')">+ Registar compra</button></div>
+ <div id="buy" class="panel"><div class="formgrid">
+  <div><label>ETF</label><select id="ticker"><option value="SXR8.DE">S&P 500</option><option value="SXRV.DE">NASDAQ 100</option><option value="IS3N.DE">Emerging Markets</option><option value="EXUS.DE">World ex-USA</option></select></div>
+  <div><label>Data</label><input id="buydate" type="date"></div><div><label>Unidades</label><input id="qty" type="number" step="0.0001" min="0"></div><div><label>Total pago (€)</label><input id="cost" type="number" step="0.01" min="0"></div>
+ </div><div class="actions"><button onclick="addBuy()">Guardar compra</button><button class="ghost" onclick="toggle('buy')">Cancelar</button></div></div>
+</div>
+</section>
+
+<section id="dados" class="section">
+<h2>Dados e cópias de segurança</h2>
+<div class="card">
+ <div class="grid" id="dataStats"></div>
+ <p class="note">Os dados ficam guardados localmente neste navegador. O site público não contém as tuas compras. Exporta uma cópia regularmente e guarda-a num local seguro. Ao limpar os dados do Safari, podes perder o histórico local.</p>
+ <div class="actions"><button onclick="exportData()">Exportar cópia de segurança</button><label class="btn secondary" style="display:inline-block">Importar cópia<input type="file" accept="application/json" style="display:none" onchange="importData(event)"></label></div>
+ <p class="note">A importação substitui os dados locais atuais. Faz primeiro uma exportação de segurança.</p>
+</div>
+</section>
+<footer>As cotações são consultadas ao abrir, através de Yahoo Finance por um serviço proxy não oficial; podem ter atraso ou indisponibilidade. Se falharem, conserva-se a última cotação conhecida. Não existe ligação à conta XTB. Os registos históricos são guardados nos dias em que abres a aplicação. As métricas de risco dependem da frequência dos registos e não devem ser interpretadas como uma análise de risco completa.</footer>
+</main>
+<script>
+const STORAGE_KEY='xtb_portfolio_v1';
+const names={'SXR8.DE':'S&P 500','SXRV.DE':'NASDAQ 100','IS3N.DE':'Emerging Markets','EXUS.DE':'World ex-USA'};
+const targets={'SXR8.DE':70,'SXRV.DE':10,'IS3N.DE':10,'EXUS.DE':10};
+let state;try{state=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null')}catch(e){state=null}
+if(!state||!Array.isArray(state.ops)){state={ops:[],prices:{},history:[],lastUpdate:null}}
+state.prices=state.prices||{};state.history=state.history||[];
+const eur=n=>new Intl.NumberFormat('pt-PT',{style:'currency',currency:'EUR'}).format(Number(n)||0);
+const pct=n=>new Intl.NumberFormat('pt-PT',{style:'percent',maximumFractionDigits:2}).format(Number(n)||0);
+const today=()=>new Date().toISOString().slice(0,10);
+function save(){localStorage.setItem(STORAGE_KEY,JSON.stringify(state))}
+function toggle(id){document.getElementById(id).classList.toggle('open')}
+function aggregate(){const a={};Object.keys(names).forEach(t=>a[t]={qty:0,cost:0});state.ops.forEach(o=>{if(a[o.ticker]){a[o.ticker].qty+=Number(o.qty)||0;a[o.ticker].cost+=Number(o.cost)||0}});return a}
+function xirr(flows){if(flows.length<2)return null;const start=Math.min(...flows.map(f=>new Date(f.date+'T12:00:00').getTime()));const yrs=flows.map(f=>(new Date(f.date+'T12:00:00').getTime()-start)/31557600000);const f=r=>flows.reduce((s,x,i)=>s+x.amount/Math.pow(1+r,yrs[i]),0);let lo=-.9999,hi=10;if(f(lo)*f(hi)>0)return null;for(let i=0;i<180;i++){const m=(lo+hi)/2;if(f(m)>0)lo=m;else hi=m}return(lo+hi)/2}
+async function quote(t){const u='https://query1.finance.yahoo.com/v8/finance/chart/'+encodeURIComponent(t)+'?range=1d&interval=1d';const r=await fetch('https://proxy.cors.dev/'+u,{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);const j=await r.json(),m=j.chart?.result?.[0]?.meta,p=m?.regularMarketPrice??m?.chartPreviousClose;if(!Number.isFinite(p))throw Error('Sem preço');return{price:p,currency:m.currency||'EUR',time:m.regularMarketTime?new Date(m.regularMarketTime*1000).toISOString():new Date().toISOString()}}
+async function refresh(){const dot=document.getElementById('dot'),status=document.getElementById('status');status.textContent='A atualizar cotações…';const ts=Object.keys(names),rs=await Promise.allSettled(ts.map(quote));let ok=0;rs.forEach((r,i)=>{if(r.status==='fulfilled'){state.prices[ts[i]]=r.value;ok++}});state.lastUpdate=new Date().toISOString();save();render();dot.className='dot '+(ok===4?'ok':'');status.textContent=ok===4?'Cotações atualizadas · '+new Date().toLocaleString('pt-PT'):ok+' de 4 cotações atualizadas · restantes usam o último valor guardado'}
+function portfolio(){const a=aggregate();let total=0,capital=0,missing=[];Object.keys(a).forEach(t=>{capital+=a[t].cost;if(state.prices[t]&&Number.isFinite(state.prices[t].price))total+=a[t].qty*state.prices[t].price;else if(a[t].qty>0)missing.push(t)});return{a,total,capital,complete:missing.length===0,missing}}
+function render(){const p=portfolio(),{a,total,capital,complete}=p,profit=complete?total-capital:null;
+document.getElementById('total').textContent=complete?eur(total):'Parcial';document.getElementById('capital').textContent=eur(capital);document.getElementById('profit').textContent=profit===null?'—':(profit>=0?'+':'')+eur(profit);document.getElementById('profit').className='value '+(profit===null?'':profit>=0?'positive':'negative');document.getElementById('profitpct').textContent=profit===null?'À espera de cotações':pct(capital?profit/capital:0)+' sobre o capital aplicado';document.getElementById('asof').textContent=complete?'Últimos preços disponíveis':'Cotação em falta';
+const flows=state.ops.map(o=>({date:o.date,amount:-Number(o.cost)}));if(complete&&capital>0)flows.push({date:today(),amount:total});const ir=complete?xirr(flows):null;document.getElementById('xirr').textContent=ir===null?'—':pct(ir);
+let assetHTML='';Object.keys(a).forEach(t=>{const val=state.prices[t]?a[t].qty*state.prices[t].price:null,weight=complete&&total?val/total:0,gain=val===null?null:val-a[t].cost;assetHTML+=`<div class="asset"><div><strong>${names[t]}</strong><small>${a[t].qty.toFixed(4)} unidades · objetivo ${targets[t]}%</small><div class="bar"><span style="width:${Math.min(100,weight*100)}%"></span></div></div><div class="right"><strong>${val===null?'Sem cotação':eur(val)}</strong><small class="${gain===null?'':gain>=0?'positive':'negative'}">${gain===null?'':(gain>=0?'+':'')+eur(gain)+' · '+pct(weight)}</small></div></div>`});document.getElementById('assets').innerHTML=assetHTML;
+document.getElementById('quickStats').innerHTML=mini('Compras registadas',state.ops.length)+mini('ETFs com unidades',Object.values(a).filter(x=>x.qty>0).length)+mini('Primeira compra',state.ops.length?state.ops.map(o=>o.date).sort()[0]:'—')+mini('Última atualização',state.lastUpdate?new Date(state.lastUpdate).toLocaleDateString('pt-PT'):'—');
+if(complete){const last=state.history.at(-1);if(!last||last.date!==today())state.history.push({date:today(),value:total,capital});else{last.value=total;last.capital=capital}save()}
+renderAdvanced()}
+function mini(label,value){return `<div class="mini"><div class="label">${label}</div><strong>${value}</strong></div>`}
+let historyRange='all';
+function setHistoryRange(v){historyRange=v;renderAdvanced()}
+function drawLines(id,series,labels){const c=document.getElementById(id);if(!c)return;const ctx=c.getContext('2d'),w=c.width,h=c.height;ctx.clearRect(0,0,w,h);const vals=series.flatMap(s=>s.values.filter(Number.isFinite));if(!vals.length){ctx.fillStyle='#9a858d';ctx.font='16px sans-serif';ctx.fillText('Ainda não existem dados suficientes.',20,55);return}const min=Math.min(0,...vals),max=Math.max(...vals)*1.08||1,p={l:75,r:18,t:22,b:32},cw=w-p.l-p.r,ch=h-p.t-p.b;ctx.strokeStyle='#eee2e5';for(let i=0;i<5;i++){let y=p.t+i*ch/4;ctx.beginPath();ctx.moveTo(p.l,y);ctx.lineTo(w-p.r,y);ctx.stroke()}series.forEach(s=>{if(s.values.length<2)return;ctx.strokeStyle=s.color;ctx.lineWidth=3;ctx.beginPath();s.values.forEach((v,i)=>{let x=p.l+i*cw/(s.values.length-1),y=p.t+ch-(v-min)/(max-min||1)*ch;i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke()});ctx.fillStyle='#9a858d';ctx.font='12px sans-serif';ctx.fillText(eur(max),5,16);ctx.fillText(eur(min),5,h-7);if(labels?.length){ctx.fillText(labels[0],p.l,h-7);ctx.fillText(labels.at(-1),w-90,h-7)}}
+function renderAdvanced(){const h=state.history||[],p=portfolio(),a=p.a;let filtered=h;if(historyRange!=='all'){const days=historyRange==='year'?365:90,cut=Date.now()-days*86400000;filtered=h.filter(x=>new Date(x.date+'T23:59:59').getTime()>=cut)}drawLines('historyChart',[{values:filtered.map(x=>x.value),color:'#b9788d'},{values:filtered.map(x=>x.capital),color:'#829987'}],filtered.map(x=>x.date));document.getElementById('historyStats').innerHTML=mini('Registos guardados',h.length)+mini('Primeiro registo',h[0]?.date||'—')+mini('Último registo',h.at(-1)?.date||'—')+mini('Variação desde o 1.º registo',h.length>1&&h[0].value?pct((h.at(-1).value-h[0].value)/h[0].value):'A aguardar');
+const years=[...new Set(state.ops.map(o=>String(o.date).slice(0,4)))].sort();document.getElementById('yearTable').innerHTML='<table><thead><tr><th>Ano</th><th>Capital aplicado</th><th>Compras</th></tr></thead><tbody>'+years.map(y=>{const os=state.ops.filter(o=>String(o.date).startsWith(y));return `<tr><td>${y}</td><td>${eur(os.reduce((s,o)=>s+Number(o.cost),0))}</td><td>${os.length}</td></tr>`}).join('')+'</tbody></table>';
+document.getElementById('etfTable').innerHTML='<table><thead><tr><th>ETF</th><th>Unidades</th><th>Preço médio</th><th>Preço atual</th><th>Capital</th><th>Valor atual</th><th>Resultado</th><th>Peso</th></tr></thead><tbody>'+Object.keys(a).map(t=>{const price=state.prices[t]?.price,v=price==null?null:a[t].qty*price,w=p.complete&&p.total?v/p.total:null;return `<tr><td>${names[t]}</td><td>${a[t].qty.toFixed(4)}</td><td>${eur(a[t].qty?a[t].cost/a[t].qty:0)}</td><td>${price==null?'—':eur(price)}</td><td>${eur(a[t].cost)}</td><td>${v==null?'—':eur(v)}</td><td>${v==null?'—':eur(v-a[t].cost)}</td><td>${w==null?'—':pct(w)}</td></tr>`}).join('')+'</tbody></table>';
+document.getElementById('allocation').innerHTML=Object.keys(a).map(t=>{const v=state.prices[t]?a[t].qty*state.prices[t].price:0,w=p.complete&&p.total?v/p.total*100:0;return `<div class="asset"><div><strong>${names[t]}</strong><small>Atual ${p.complete?pct(w/100):'—'} · Objetivo ${targets[t]}%</small></div><div class="right"><strong>${p.complete?(w-targets[t]).toFixed(1)+' pp':'—'}</strong><small>Diferença face ao objetivo</small></div></div>`}).join('');
+const hs=state.history||[];let peak=0,dd=0;hs.forEach(x=>{peak=Math.max(peak,x.value);if(peak)dd=Math.min(dd,x.value/peak-1)});document.getElementById('riskCards').innerHTML=mini('Maior queda observada',hs.length>1?pct(dd):'Dados insuficientes')+mini('Avaliações guardadas',hs.length)+mini('ETFs com posição',Object.values(a).filter(x=>x.qty>0).length)+mini('Volatilidade anualizada','A aguardar série regular');document.getElementById('riskNote').textContent=hs.length<30?'Ainda há poucos registos. A maior queda é apenas entre os pontos guardados e pode não captar quedas ocorridas entre aberturas. Não calculamos volatilidade ou drawdown máximo de mercado com uma amostra irregular.':'A série permite analisar os movimentos entre avaliações guardadas, mas continua a não ser uma série diária completa.';
+calculateProjection();renderOperations();document.getElementById('dataStats').innerHTML=mini('Operações guardadas',state.ops.length)+mini('Registos de evolução',hs.length)+mini('Cotações guardadas',Object.keys(state.prices).length)+mini('Última atualização',state.lastUpdate?new Date(state.lastUpdate).toLocaleString('pt-PT'):'—')}
+function calculateProjection(){const p=portfolio(),start=p.total||0,monthly=Math.max(0,+document.getElementById('simMonthly').value||0),later=Math.max(0,+document.getElementById('simLater').value||0),sw=Math.max(0,+document.getElementById('simSwitch').value||0),years=Math.min(40,Math.max(1,+document.getElementById('simYears').value||20)),extra=Math.max(0,+document.getElementById('simExtra').value||0),infl=Math.max(0,+document.getElementById('simInflation').value||0)/100;const scenarios=[{r:.04,n:'Conservador',c:'#9a858d'},{r:.07,n:'Intermédio',c:'#b9788d'},{r:.09,n:'Dinâmico',c:'#829987'}];const out=scenarios.map(s=>{let v=start+extra,vals=[v];for(let m=1;m<=years*12;m++){v*=Math.pow(1+s.r,1/12);v+=(sw>0&&m>sw*12?later:monthly);if(m%12===0)vals.push(v)}return{...s,v,real:v/Math.pow(1+infl,years),vals}});document.getElementById('projectionCards').innerHTML=out.map(s=>mini(`${s.n} · ${s.r*100}%/ano`,`${eur(s.v)}<small style="display:block;color:var(--muted);font:10px -apple-system;margin-top:5px">Em euros de hoje: ${eur(s.real)}</small>`)).join('');drawLines('projectionChart',out.map(s=>({values:s.vals,color:s.c})),Array.from({length:years+1},(_,i)=>'Ano '+i));document.getElementById('projectionNote').textContent=`Capital inicial usado: ${eur(start)}. Reforço: ${eur(monthly)}/mês; após ${sw||'nenhum'} anos: ${eur(later)}/mês. Inflação hipotética: ${pct(infl)}. Valores nominais e reais aproximados.`;document.getElementById('goals').innerHTML=[10000,25000,50000,100000,250000].map(goal=>{const match=out[1].vals.findIndex(v=>v>=goal);return `<div class="asset"><div><strong>${eur(goal)}</strong><small>${match<0?'Não atingido neste horizonte':`Cenário intermédio: aproximadamente no ano ${match}`}</small></div><span class="tag">${match<0?'Por alcançar':'Objetivo'}</span></div>`}).join('')}
+function renderOperations(){const y=document.getElementById('opYear'),t=document.getElementById('opTicker'),old=y.value,years=[...new Set(state.ops.map(o=>String(o.date).slice(0,4)))].sort();y.innerHTML='<option value="all">Todos os anos</option>'+years.map(v=>`<option value="${v}">${v}</option>`).join('');y.value=years.includes(old)?old:'all';const ops=state.ops.filter(o=>(y.value==='all'||String(o.date).startsWith(y.value))&&(t.value==='all'||o.ticker===t.value)).sort((a,b)=>b.date.localeCompare(a.date));document.getElementById('opStats').innerHTML=mini('Operações filtradas',ops.length)+mini('Capital aplicado',eur(ops.reduce((s,o)=>s+Number(o.cost),0)));document.getElementById('operationsList').innerHTML=ops.length?ops.map(o=>`<div class="oprow"><div><strong>${names[o.ticker]||o.ticker}</strong><small>${o.date} · ${Number(o.qty).toFixed(4)} unidades</small></div><strong>${eur(o.cost)}</strong></div>`).join(''):'<p class="note">Não existem operações para este filtro.</p>'}
+function addBuy(){const t=document.getElementById('ticker').value,d=document.getElementById('buydate').value,q=Number(document.getElementById('qty').value),c=Number(document.getElementById('cost').value);if(!d||q<=0||c<=0){alert('Preenche a data, as unidades e o total pago.');return}state.ops.push({date:d,ticker:t,name:names[t],qty:q,cost:c,price:c/q,id:'manual-'+Date.now()});state.ops.sort((a,b)=>a.date.localeCompare(b.date));save();render();toggle('buy');['qty','cost'].forEach(id=>document.getElementById(id).value='');alert('Compra guardada.')}
+function exportData(){const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='backup-carteira-xtb.json';a.click();URL.revokeObjectURL(url)}
+function importData(e){const file=e.target.files?.[0];if(!file)return;if(!confirm('A importação vai substituir os dados atuais neste Safari. Já exportaste uma cópia de segurança?')){e.target.value='';return}const reader=new FileReader();reader.onload=()=>{try{const x=JSON.parse(reader.result);if(!Array.isArray(x.ops)||!x.prices)throw Error('Formato inválido');state={...x,history:Array.isArray(x.history)?x.history:[],prices:x.prices||{}};save();render();alert('Cópia importada com sucesso.')}catch(err){alert('Não foi possível importar: '+err.message)}};reader.readAsText(file);e.target.value=''}
+document.getElementById('buydate').value=today();render();refresh();
+</script>
+</body></html>
